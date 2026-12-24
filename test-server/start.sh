@@ -21,5 +21,11 @@ cd "$TESTS/orion-app/backend"
 SERVER=$!
 trap 'kill $SERVER' EXIT
 
+# Wait until the server answers. Only then start the website, so no test begins too early.
+until curl --silent --fail --output /dev/null http://localhost:8000/health; do
+  kill -0 $SERVER || exit 1 # stop if the server has crashed
+  sleep 0.5
+done
+
 cd "$TESTS/orion-app/frontend"
 npx vite preview --port 5173 --strictPort
