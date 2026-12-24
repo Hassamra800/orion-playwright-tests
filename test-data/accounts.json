@@ -1,0 +1,4 @@
+{
+  "admin": { "email": "admin@test.orion", "password": "Admin-Test-123" },
+  "operator": { "email": "operator@test.orion", "password": "Operator-Test-123" }
+}

@@ -1,0 +1,47 @@
+# GitHub runs these steps by itself after every push.
+name: Playwright tests
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test in ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit] # three computers, one for each browser
+    steps:
+      - name: Get the test project
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install uv (runs the ORION server, which is written in Python)
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install Playwright
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps ${{ matrix.browser }} chromium
+
+      - name: Download and prepare ORION
+        run: npm run setup
+
+      # The visual test is left out: letters are drawn slightly differently on GitHub's computers
+      - name: Run the tests
+        run: npx playwright test --project=${{ matrix.browser }} --grep-invert @visual
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.browser }}
+          path: playwright-report/

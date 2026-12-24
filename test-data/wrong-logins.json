@@ -1,0 +1,5 @@
+[
+  { "name": "wrong password", "email": "admin@test.orion", "password": "wrong-password" },
+  { "name": "unknown email", "email": "nobody@test.orion", "password": "Admin-Test-123" },
+  { "name": "password in small letters", "email": "admin@test.orion", "password": "admin-test-123" }
+]

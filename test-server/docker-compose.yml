@@ -1,0 +1,32 @@
+# Throwaway databases, used only by these tests.
+# They live in memory, so everything disappears when they stop.
+# "cpus" and "mem_limit" stop them from slowing down the computer.
+name: orion-tests
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: orion
+      POSTGRES_USER: orion
+      POSTGRES_PASSWORD: test-only-password
+    ports: ["127.0.0.1:5540:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    cpus: 1
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "orion"]
+      interval: 1s
+      retries: 60
+
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6490:6379"]
+    cpus: 0.5
+    mem_limit: 64m
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: ["127.0.0.1:6440:6333"]
+    tmpfs: [/qdrant/storage]
+    cpus: 0.5
+    mem_limit: 256m

@@ -1,0 +1,15 @@
+{
+  "name": "orion-playwright-tests",
+  "private": true,
+  "scripts": {
+    "setup": "bash test-server/setup.sh",
+    "orion": "bash test-server/start.sh",
+    "test": "nice -n 10 playwright test",
+    "test:fast": "nice -n 10 taskset -c 0-4 playwright test --workers=2",
+    "test:smoke": "nice -n 10 playwright test --grep @smoke --project=chromium",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

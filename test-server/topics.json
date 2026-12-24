@@ -1,0 +1,3 @@
+{
+  "Sample cards": { "query_engine": "sample_cards", "description": "Sample topic used only by the automatic tests." }
+}
