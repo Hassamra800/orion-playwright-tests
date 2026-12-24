@@ -7,39 +7,33 @@ test.describe('Home page', () => {
     await homePage.open();
   });
 
-  test('TC01 home page opens', { tag: '@smoke' }, async ({ page, homePage, photo }) => {
+  test('TC01 home page opens, and the chat appears after a click', { tag: '@smoke' }, async ({ page, homePage, photo }) => {
     await expect(page).toHaveTitle('ORION');
-    await expect(homePage.title).toBeVisible();
     await expect(homePage.title).toContainText('Customer support');
     await photo('01-home-page');
-  });
 
-  test('TC02 chat is hidden until the button is clicked', { tag: '@smoke' }, async ({ homePage, photo }) => {
     await expect(homePage.chatPanel).toBeHidden();
     await homePage.openChatButton.click();
     await expect(homePage.chatPanel).toBeVisible();
-    await photo('02-chat-open');
+    await photo('01-chat-open');
   });
 
-  test('TC03 Admin link opens the login page, Back returns', { tag: '@regression' }, async ({ page, homePage }) => {
+  test('TC02 Admin link opens the login page, Back returns', { tag: '@regression' }, async ({ page, homePage }) => {
     await homePage.adminLink.click();
     await page.waitForURL('**/login');
     await page.goBack();
     await expect(homePage.title).toBeVisible();
   });
 
-  test('TC04 page changes to Urdu, written right to left', { tag: '@regression' }, async ({ page, homePage, photo }) => {
-    await homePage.urduButton.click();
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(homePage.title).not.toContainText('Customer support');
-    await photo('04-home-urdu');
-  });
-
-  test('TC05 dark theme is remembered after a reload', { tag: '@regression' }, async ({ page, homePage, photo }) => {
+  test('TC03 page can be used in dark colours and in Urdu', { tag: '@regression' }, async ({ page, homePage, photo }) => {
     await homePage.themeButton.click();
+    await page.reload(); // the choice must be remembered
     await expect(homePage.themeButton).toHaveAccessibleName('Theme: Dark');
-    await page.reload();
-    await expect(homePage.themeButton).toHaveAccessibleName('Theme: Dark');
-    await photo('05-home-dark');
+    await photo('03-home-dark');
+
+    await homePage.urduButton.click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl'); // written right to left
+    await expect(homePage.title).not.toContainText('Customer support');
+    await photo('03-home-urdu');
   });
 });

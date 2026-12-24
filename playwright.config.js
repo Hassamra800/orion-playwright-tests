@@ -1,11 +1,12 @@
 // Main settings for all tests.
 const { defineConfig, devices } = require('@playwright/test');
 
-// Starting point (seed) and tests of the AI agents
+// The 23 main tests run by default. The files of the AI agents run only with AI=1 (npm run test:ai).
 const aiFiles = ['seed.spec.js', 'ai-*.spec.js'];
 
 module.exports = defineConfig({
   testDir: './tests',
+  testIgnore: process.env.AI ? [] : aiFiles,
 
   // Run one test at a time, so the computer stays fast.
   workers: 1,
@@ -25,12 +26,11 @@ module.exports = defineConfig({
   expect: { toHaveScreenshot: { threshold: 0.05, maxDiffPixelRatio: 0.01 } },
 
   // "setup" logs in once. Then the tests run in three different browsers.
-  // The files of the AI agents run in one browser only.
   projects: [
     { name: 'setup', testMatch: 'login.setup.js' },
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testIgnore: aiFiles, dependencies: ['setup'] },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: aiFiles, dependencies: ['setup'] },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, dependencies: ['setup'] },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, dependencies: ['setup'] },
   ],
 
   // Start ORION before the tests, if it is not already running.

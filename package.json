@@ -7,6 +7,8 @@
     "test": "nice -n 10 playwright test",
     "test:fast": "nice -n 10 taskset -c 0-4 playwright test --workers=2",
     "test:smoke": "nice -n 10 playwright test --grep @smoke --project=chromium",
+    "test:ai": "AI=1 nice -n 10 playwright test tests/ai- --project=chromium",
+    "agents": "bash run-agents.sh",
     "report": "playwright show-report"
   },
   "devDependencies": {

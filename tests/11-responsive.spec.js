@@ -7,9 +7,9 @@ const screens = [
   { name: 'computer', width: 1366, height: 768, menuButton: false },
 ];
 
-test.describe('Responsive design', { tag: '@regression' }, () => {
+test('TC17 home page fits on a phone, a tablet and a computer', { tag: '@regression' }, async ({ page, homePage, photo }) => {
   for (const screen of screens) {
-    test(`TC41 home page fits on a ${screen.name}`, async ({ page, homePage, photo }) => {
+    await test.step(screen.name, async () => {
       await page.setViewportSize({ width: screen.width, height: screen.height });
       await homePage.open();
       await expect(homePage.title).toBeVisible();
@@ -18,7 +18,7 @@ test.describe('Responsive design', { tag: '@regression' }, () => {
       // The page must not be wider than the screen
       const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(pageWidth).toBeLessThanOrEqual(screen.width);
-      await photo(`41-${screen.name}`);
+      await photo(`17-${screen.name}`);
     });
   }
 });

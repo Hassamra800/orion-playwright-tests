@@ -21,7 +21,21 @@ npm test                    # run all tests, one at a time
 npm run report              # open the results in a browser
 ```
 
+There are 23 main tests: 18 test cases (TC01 to TC18) and 5 known defects of ORION (DEF-01 to DEF-05).
+They run in Chromium, Firefox and WebKit.
+
 `npm run test:smoke` runs only the most important tests.
+
+## AI agents
+
+The Planner, Generator and Healer agents run with one command. They need
+[Claude Code](https://claude.com/claude-code), signed in, and they use your Claude plan.
+
+```bash
+npm run agents                      # plan, write and check tests for the next page without AI tests
+npm run agents -- /admin/analytics  # the same for a page you choose
+npm run test:ai                     # run all tests written by the agents
+```
 
 ## Folders
 
