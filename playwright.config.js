@@ -3,6 +3,7 @@ const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
+  testIgnore: 'seed.spec.js', // only the AI agents use this file
 
   // Run one test at a time, so the computer stays fast.
   workers: 1,
@@ -22,11 +23,12 @@ module.exports = defineConfig({
   expect: { toHaveScreenshot: { threshold: 0.05, maxDiffPixelRatio: 0.01 } },
 
   // "setup" logs in once. Then the tests run in three different browsers.
+  // The AI tests all use one shared document, so they run in one browser only.
   projects: [
     { name: 'setup', testMatch: 'login.setup.js' },
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, dependencies: ['setup'] },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, dependencies: ['setup'] },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testIgnore: 'ai-generated.spec.js', dependencies: ['setup'] },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: 'ai-generated.spec.js', dependencies: ['setup'] },
   ],
 
   // Start ORION before the tests, if it is not already running.

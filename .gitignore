@@ -6,3 +6,4 @@ test-server/data/
 orion-app/
 .idea/
 evidence/
+.playwright-mcp/

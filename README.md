@@ -31,5 +31,7 @@ npm run report              # open the results in a browser
 | `pages/` | One file for each page of ORION: where the buttons are and how to use them |
 | `fixtures/` | Ready-made helpers, for example "start already signed in" |
 | `test-data/` | Accounts and values used by the tests |
+| `recorded/` | The script recorded with Codegen |
+| `specs/` | The test plan of the AI planner agent |
 | `test-server/` | Starts a private copy of ORION for testing |
 | `.github/workflows/` | Runs the tests on GitHub after every push |

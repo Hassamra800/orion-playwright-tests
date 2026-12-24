@@ -7,6 +7,7 @@ const { ChatPage } = require('../pages/ChatPage');
 const { TeamPage } = require('../pages/TeamPage');
 const { SettingsPage } = require('../pages/SettingsPage');
 const { EscalationsPage } = require('../pages/EscalationsPage');
+const { KnowledgePage } = require('../pages/KnowledgePage');
 
 // Put a saved login into the browser, so the test starts already signed in.
 // (login.setup.js created the saved login.)
@@ -25,6 +26,7 @@ const test = base.extend({
   teamPage: async ({ page }, use) => use(new TeamPage(page)),
   settingsPage: async ({ page }, use) => use(new SettingsPage(page)),
   escalationsPage: async ({ page }, use) => use(new EscalationsPage(page)),
+  knowledgePage: async ({ page }, use) => use(new KnowledgePage(page)),
 
   // Ask for one of these to start the test already signed in
   asAdmin: async ({ page }, use) => {
